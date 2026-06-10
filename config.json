@@ -1,5 +1,6 @@
 {
   "app_name": "P3D",
+  "default_language": "zh",
   "default_preset": "normal",
   "view_mode": "parallel",
   "output_dir": "output",

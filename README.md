@@ -5,7 +5,7 @@ P3D is a portable Windows tool that converts one normal 2D image into a parallel
 The app is designed for non-technical users:
 
 - English file and folder names for Windows compatibility.
-- A simple desktop UI.
+- A simple desktop UI, defaulting to Simplified Chinese with an English switch.
 - Offline CPU inference.
 - No Python installation needed in the packaged build.
 - Output order is parallel SBS: left-eye image on the left, right-eye image on the right.
@@ -54,6 +54,12 @@ The result is:
 ```text
 dist/P3D/P3D.exe
 ```
+
+## UI Language
+
+The UI defaults to Simplified Chinese (`zh`) and can be switched to English from the language selector in the main window.
+
+The executable name, project folders, model files, output files, and config files stay English-only for Windows compatibility.
 
 ## Model
 

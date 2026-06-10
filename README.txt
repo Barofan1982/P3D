@@ -2,6 +2,7 @@ P3D Portable
 ============
 
 P3D converts one normal 2D image into a parallel-eye side-by-side 3D image.
+The UI defaults to Simplified Chinese and can be switched to English.
 
 Portable folder layout:
 
@@ -25,6 +26,7 @@ Naming rules:
   - Project and folder names are English.
   - Output files use English timestamp names.
   - The app can open images from Chinese paths, but generated file names stay English.
+  - UI text can be Chinese or English without changing file names.
 
 Current prototype:
 
