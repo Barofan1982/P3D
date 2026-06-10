@@ -1,0 +1,19 @@
+.venv/
+build/
+dist/
+output/*
+!output/.gitkeep
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Large intermediate model exported before quantization.
+models/depth_vits_fp32.onnx
+
+# Local logs and temporary files.
+logs/
+*.log
+*.tmp
+*.bak

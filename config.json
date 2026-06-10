@@ -1,0 +1,7 @@
+{
+  "app_name": "P3D",
+  "default_preset": "normal",
+  "view_mode": "parallel",
+  "output_dir": "output",
+  "model_path": "models/depth_vits_int8.onnx"
+}
