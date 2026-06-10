@@ -7,6 +7,7 @@ The app is designed for non-technical users:
 - English file and folder names for Windows compatibility.
 - A simple desktop UI, defaulting to Simplified Chinese with an English switch.
 - Offline CPU inference.
+- Comfort-first stereo presets: Softest, Softer, and Soft.
 - No Python installation needed in the packaged build.
 - Output order is parallel SBS: left-eye image on the left, right-eye image on the right.
 
@@ -42,6 +43,8 @@ Run a command-line test:
 ```powershell
 .\.venv\Scripts\python.exe p3d_cli.py path\to\image.jpg --output output --preset soft
 ```
+
+Available presets are `ultra_soft`, `softer`, and `soft`. The desktop app defaults to `soft`.
 
 Build the portable folder:
 

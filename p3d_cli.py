@@ -12,9 +12,9 @@ def main() -> None:
     parser.add_argument("--output", default="output", help="Output directory")
     parser.add_argument(
         "--preset",
-        choices=["soft", "normal", "strong"],
-        default="normal",
-        help="Stereo strength preset",
+        choices=["ultra_soft", "softer", "soft"],
+        default="soft",
+        help="Stereo softness preset",
     )
     args = parser.parse_args()
 

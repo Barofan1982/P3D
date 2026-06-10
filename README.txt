@@ -16,7 +16,7 @@ User workflow:
 
   1. Double-click P3D.exe.
   2. Choose an image.
-  3. Select Soft, Normal, or Strong.
+  3. Select Softest, Softer, or Soft. The default is Soft.
   4. Click Generate 3D.
   5. Results are saved in output/.
 

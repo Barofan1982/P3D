@@ -15,6 +15,7 @@ from p3d.paths import app_dir, output_dir, resource_dir
 
 APP_TITLE = "P3D"
 OUTPUT_DIR = output_dir()
+PRESETS = ("ultra_soft", "softer", "soft")
 
 LANG_LABELS = {
     "zh": "简体中文",
@@ -29,10 +30,10 @@ TEXT = {
         "choose": "选择图片",
         "generate": "生成 3D",
         "open_output": "打开输出文件夹",
-        "strength": "立体强度",
+        "strength": "柔和程度",
+        "ultra_soft": "最柔和",
+        "softer": "较柔和",
         "soft": "柔和",
-        "normal": "标准",
-        "strong": "强烈",
         "language": "界面语言",
         "hint": "输出为平行眼 SBS：\n左眼图在左边，\n右眼图在右边。",
         "no_image": "尚未选择图片。",
@@ -52,10 +53,10 @@ TEXT = {
         "choose": "Choose Image",
         "generate": "Generate 3D",
         "open_output": "Open Output Folder",
-        "strength": "Stereo Strength",
+        "strength": "Stereo Softness",
+        "ultra_soft": "Softest",
+        "softer": "Softer",
         "soft": "Soft",
-        "normal": "Normal",
-        "strong": "Strong",
         "language": "Language",
         "hint": "Output is parallel SBS:\nleft-eye image on the left,\nright-eye image on the right.",
         "no_image": "No image selected.",
@@ -94,6 +95,13 @@ def default_language(config: dict[str, object]) -> str:
     return "zh"
 
 
+def default_preset(config: dict[str, object]) -> str:
+    value = config.get("default_preset")
+    if isinstance(value, str) and value in PRESETS:
+        return value
+    return "soft"
+
+
 class P3DApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
@@ -107,7 +115,7 @@ class P3DApp(tk.Tk):
         self.worker_queue: queue.Queue[tuple[str, object]] = queue.Queue()
         self.config = load_config()
 
-        self.preset_var = tk.StringVar(value="normal")
+        self.preset_var = tk.StringVar(value=default_preset(self.config))
         self.language_var = tk.StringVar(value=LANG_LABELS[default_language(self.config)])
         self.status_var = tk.StringVar()
         self.file_var = tk.StringVar()
@@ -155,7 +163,7 @@ class P3DApp(tk.Tk):
 
         self.strength_label = ttk.Label(side)
         self.strength_label.pack(anchor="w")
-        for value in ["soft", "normal", "strong"]:
+        for value in PRESETS:
             button = ttk.Radiobutton(
                 side,
                 value=value,

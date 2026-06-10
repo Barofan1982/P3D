@@ -12,23 +12,23 @@ from p3d.onnx_depth import estimate_depth_onnx
 
 
 ViewMode = Literal["parallel", "cross"]
-QualityMode = Literal["soft", "normal", "strong"]
+QualityMode = Literal["ultra_soft", "softer", "soft"]
 
 
 @dataclass(frozen=True)
 class P3DSettings:
     view_mode: ViewMode = "parallel"
-    quality_mode: QualityMode = "normal"
+    quality_mode: QualityMode = "soft"
     max_side: int = 1800
-    depth_blur: int = 15
-    depth_layers: int = 9
+    depth_blur: int = 17
+    depth_layers: int = 7
     shape_protect: bool = True
     eye_distance_cm: float = 6.5
     view_distance_cm: float = 45.0
     display_width_cm: float = 14.0
-    scene_depth_cm: float = 60.0
+    scene_depth_cm: float = 45.0
     screen_plane: float = 0.35
-    max_parallax_cm: float = 0.45
+    max_parallax_cm: float = 0.16
 
 
 @dataclass(frozen=True)
@@ -277,20 +277,20 @@ def _resize_for_processing(image: Image.Image, max_side: int) -> Image.Image:
 
 
 def settings_for_preset(preset: QualityMode) -> P3DSettings:
-    if preset == "soft":
+    if preset == "ultra_soft":
         return P3DSettings(
-            quality_mode="soft",
-            depth_blur=17,
-            depth_layers=7,
-            max_parallax_cm=0.16,
-            scene_depth_cm=45.0,
+            quality_mode="ultra_soft",
+            depth_blur=23,
+            depth_layers=5,
+            max_parallax_cm=0.08,
+            scene_depth_cm=30.0,
         )
-    if preset == "strong":
+    if preset == "softer":
         return P3DSettings(
-            quality_mode="strong",
-            depth_blur=11,
-            depth_layers=11,
-            max_parallax_cm=0.42,
-            scene_depth_cm=70.0,
+            quality_mode="softer",
+            depth_blur=20,
+            depth_layers=6,
+            max_parallax_cm=0.12,
+            scene_depth_cm=38.0,
         )
-    return P3DSettings(max_parallax_cm=0.28)
+    return P3DSettings()
